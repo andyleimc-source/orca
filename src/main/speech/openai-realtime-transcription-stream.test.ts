@@ -97,6 +97,7 @@ describe('OpenAiTranscriptionSession streaming', () => {
       }
     })
     session.feedAudio(second(), 16_000)
+    // ast-grep-ignore: test-no-real-time-wait -- lets the dropped socket close; no event marks it
     await new Promise((resolve) => setTimeout(resolve, 200))
     session.feedAudio(second(), 16_000)
 
